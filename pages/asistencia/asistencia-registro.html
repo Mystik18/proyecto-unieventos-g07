@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Asistencia | UniEventos G07</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-uni-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="../admin/dashboard.html">
+            <i class="bi bi-speedometer2 text-warning me-2"></i>UniEventos G07
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navAdmin">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="../admin/dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link " href="../eventos/eventos-lista.html">Eventos</a></li>
+                <li class="nav-item"><a class="nav-link" href="../inscripciones/participantes-admin.html">Participantes</a></li>
+                <li class="nav-item"><a class="nav-link active" href="../asistencia/asistencia-registro.html">Asistencia</a></li>
+                <li class="nav-item"><a class="nav-link" href="../admin/difusion-avisos.html">Difusión</a></li>
+                <li class="nav-item solo-admin"><a class="nav-link" href="../admin/usuarios-admin.html">Usuarios</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                <span id="badgeRolActivo" class="badge bg-warning text-dark px-3 py-2 fw-semibold">
+                    <i class="bi bi-person-check-fill me-1"></i>Administrador
+                </span>
+                <a href="../auth/login.html" onclick="localStorage.removeItem('rolActivoG07')" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-box-arrow-right me-1"></i>Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+    </header>
+
+    <main class="container my-4 flex-grow-1">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                <div>
+                    <h1 class="h3 fw-bold mb-1">Control de Asistencia a Eventos</h1>
+                    <p class="text-muted small mb-0">Marca la asistencia de los participantes inscritos y guarda el registro</p>
+                </div>
+                <a href="asistencia-reporte.html" class="btn btn-outline-primary">
+                    <i class="bi bi-file-earmark-spreadsheet me-1"></i>Reporte Consolidado
+                </a>
+            </div>
+
+            <!-- Filtro de Evento para Toma de Lista -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <form action="asistencia-registro.html" method="GET" class="row g-3 align-items-end">
+                        <div class="col-md-6">
+                            <label for="evento_asistencia" class="form-label fw-semibold small">Evento Activo</label>
+                            <select class="form-select" id="evento_asistencia" name="evento_id">
+                                <option value="1" selected>#001 - Congreso de Innovación y Desarrollo Web (15/12/2026)</option>
+                                <option value="2">#002 - Festival Universitario de Música y Teatro (18/12/2026)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="fecha_control" class="form-label fw-semibold small">Fecha de Control</label>
+                            <input type="date" class="form-control" id="fecha_control" name="fecha_control" value="2026-12-15">
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button type="submit" class="btn btn-outline-primary">Cargar Nómina</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Formulario de Registro Masivo de Asistencia (Array para PHP $_POST['asistencia'][inscripcion_id]) -->
+            <form action="asistencia-reporte.html" method="GET">
+                <input type="hidden" name="evento_id" value="1">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 table-crud">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4">Ticket</th>
+                                        <th>Matrícula</th>
+                                        <th>Estudiante / Participante</th>
+                                        <th>Carrera</th>
+                                        <th>Hora Ingreso</th>
+                                        <th class="pe-4">Estado Asistencia</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="ps-4 fw-bold">#INS-084</td>
+                                        <td>0924587123</td>
+                                        <td class="fw-semibold">Carlos Andrés Mendoza</td>
+                                        <td>Ing. en Software</td>
+                                        <td><input type="time" class="form-control form-control-sm" name="hora_ingreso[84]" value="08:55"></td>
+                                        <td class="pe-4">
+                                            <select class="form-select form-select-sm" name="estado_asistencia[84]">
+                                                <option value="presente" selected>Presente</option>
+                                                <option value="ausente">Ausente</option>
+                                                <option value="justificado">Justificado</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-bold">#INS-085</td>
+                                        <td>0931456987</td>
+                                        <td class="fw-semibold">María Fernanda López</td>
+                                        <td>Ing. en Sistemas</td>
+                                        <td><input type="time" class="form-control form-control-sm" name="hora_ingreso[85]" value="09:02"></td>
+                                        <td class="pe-4">
+                                            <select class="form-select form-select-sm" name="estado_asistencia[85]">
+                                                <option value="presente" selected>Presente</option>
+                                                <option value="ausente">Ausente</option>
+                                                <option value="justificado">Justificado</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ps-4 fw-bold">#INS-086</td>
+                                        <td>0918745632</td>
+                                        <td class="fw-semibold">Luis Alberto Castro</td>
+                                        <td>Ciencias Administrativas</td>
+                                        <td><input type="time" class="form-control form-control-sm" name="hora_ingreso[86]"></td>
+                                        <td class="pe-4">
+                                            <select class="form-select form-select-sm" name="estado_asistencia[86]">
+                                                <option value="presente">Presente</option>
+                                                <option value="ausente" selected>Ausente</option>
+                                                <option value="justificado">Justificado</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white py-3 d-flex justify-content-end gap-2">
+                        <a href="../../index.html" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-success fw-semibold px-4">
+                            <i class="bi bi-check2-all me-1"></i>Guardar Registro de Asistencia
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="bg-uni-primary text-white text-center py-3 mt-auto">
+        <div class="container">
+            <small>Sistema de Eventos Universitarios - Grupo G07 | Módulo de Asistencia</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    const rolActual = localStorage.getItem('rolActivoG07') || 'admin';
+    if (rolActual === 'profesor') {
+        document.body.classList.add('rol-profesor');
+        const badge = document.getElementById('badgeRolActivo');
+        if (badge) {
+            badge.innerHTML = '<i class="bi bi-person-workspace me-1"></i>Profesor (Organizador)';
+        }
+    } else {
+        document.body.classList.add('rol-admin');
+    }
+</script>
+</body>
+</html>

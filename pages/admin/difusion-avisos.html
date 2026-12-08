@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boletín y Difusión de Información — UniEventos G07</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Navbar Unificada (Profesor / Administrador) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-uni-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="bi bi-speedometer2 text-warning me-2"></i>UniEventos G07
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navAdmin">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../eventos/eventos-lista.html">Eventos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../inscripciones/participantes-admin.html">Participantes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../asistencia/asistencia-registro.html">Asistencia</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="difusion-avisos.html">Difusión</a></li>
+                    <li class="nav-item solo-admin"><a class="nav-link" href="usuarios-admin.html">Usuarios</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span id="badgeRolActivo" class="badge bg-warning text-dark px-3 py-2 fw-semibold">
+                        <i class="bi bi-person-check-fill me-1"></i>Administrador
+                    </span>
+                    <a href="../auth/login.html" onclick="localStorage.removeItem('rolActivoG07')" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i>Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+        <!-- Encabezado y Botón Crear Aviso (CREATE) -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+            <div>
+                <h2 class="h4 fw-bold text-uni-primary mb-1">Boletín y Difusión de Información</h2>
+                <p id="subtituloDifusion" class="text-muted small mb-0">
+                    Comunicados oficiales, convocatorias y actualizaciones de eventos
+                </p>
+            </div>
+            <button class="btn btn-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#modalCrearAviso">
+                <i class="bi bi-megaphone-fill me-1"></i>Publicar Nuevo Aviso
+            </button>
+        </div>
+
+        <!-- Tarjetas de Comunicados (READ, UPDATE, DELETE) -->
+        <div class="row g-4">
+            <!-- Aviso 1: Propio del Profesor (Editable y eliminable por Profesor y Admin) -->
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <span class="badge bg-danger me-1">Urgente</span>
+                                <span class="badge bg-primary-subtle text-primary">Publicado por ti</span>
+                            </div>
+                            <small class="text-muted">Publicado: 05/12/2026</small>
+                        </div>
+                        <h5 class="card-title fw-bold text-dark">Ampliación de Cupos - Congreso de Desarrollo Web</h5>
+                        <p class="card-text text-secondary small flex-grow-1">
+                            Debido a la alta demanda estudiantil, se han habilitado 15 cupos adicionales en el Auditorio Central para el evento del 15 de diciembre.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            <a href="../eventos/evento-detalle.html" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-eye me-1"></i>Ver Detalle del Evento
+                            </a>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditarAviso" title="Editar Aviso">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm" onclick="confirm('¿Seguro que deseas eliminar este comunicado?')" title="Eliminar">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aviso 2: De otro organizador (Profesor solo ve inscritos; Admin puede editar y eliminar) -->
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <span class="badge bg-info text-dark me-1">Convocatoria</span>
+                                <span class="badge bg-secondary-subtle text-secondary">Otro Organizador</span>
+                            </div>
+                            <small class="text-muted">Publicado: 02/12/2026</small>
+                        </div>
+                        <h5 class="card-title fw-bold text-dark">Inscripciones Abiertas: Copa Interfacultades 2026</h5>
+                        <p class="card-text text-secondary small flex-grow-1">
+                            Los delegados estudiantiles de cada facultad pueden registrar sus inscripciones hasta el 14 de diciembre desde el Portal del Estudiante.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            <a href="../inscripciones/participantes-admin.html" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-people me-1"></i>Ver Estudiantes Inscritos
+                            </a>
+                            <div class="d-flex gap-2 solo-admin">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditarAviso" title="Editar Aviso">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm" onclick="confirm('¿Seguro que deseas eliminar este comunicado?')" title="Eliminar">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal CREATE: Publicar Nuevo Aviso -->
+    <div class="modal fade" id="modalCrearAviso" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); alert('Comunicado publicado correctamente en la cartelera.');">
+                    <div class="modal-header bg-uni-primary text-white">
+                        <h5 class="modal-title fw-bold"><i class="bi bi-megaphone-fill me-2"></i>Publicar Nuevo Comunicado</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Título del Comunicado *</label>
+                            <input type="text" class="form-control" name="titulo" placeholder="Ej. Cambio de horario en taller..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Tipo / Prioridad *</label>
+                            <select class="form-select" name="tipo" required>
+                                <option value="informativo">Informativo</option>
+                                <option value="convocatoria">Convocatoria</option>
+                                <option value="urgente">Urgente</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Evento Asociado *</label>
+                            <select class="form-select" name="evento_id" required>
+                                <option value="1">Congreso de Desarrollo Web y Cloud</option>
+                                <option value="2">Festival Universitario de Música y Arte</option>
+                                <option value="3">Copa Interfacultades de Fútbol Sala</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Contenido del Mensaje *</label>
+                            <textarea class="form-control" name="mensaje" rows="3" placeholder="Redacte el aviso dirigido a los estudiantes..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary fw-semibold">Publicar Aviso</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal UPDATE: Editar Aviso -->
+    <div class="modal fade" id="modalEditarAviso" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); alert('Comunicado actualizado correctamente.');">
+                    <div class="modal-header bg-uni-secondary text-white">
+                        <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Editar Comunicado</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Título del Comunicado *</label>
+                            <input type="text" class="form-control" name="titulo" value="Ampliación de Cupos - Congreso de Desarrollo Web" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Tipo / Prioridad *</label>
+                            <select class="form-select" name="tipo">
+                                <option value="urgente" selected>Urgente</option>
+                                <option value="convocatoria">Convocatoria</option>
+                                <option value="informativo">Informativo</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Contenido del Mensaje *</label>
+                            <textarea class="form-control" name="mensaje" rows="3" required>Debido a la alta demanda estudiantil, se han habilitado 15 cupos adicionales en el Auditorio Central para el evento del 15 de diciembre.</textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary fw-semibold">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-uni-primary text-white text-center py-3 mt-auto">
+        <div class="container">
+            <small class="opacity-75">Sistema de Eventos Universitarios - Grupo G07 | Difusión</small>
+        </div>
+    </footer>
+
+    <script>
+        const rolActual = localStorage.getItem('rolActivoG07') || 'admin';
+        if (rolActual === 'profesor') {
+            document.body.classList.add('rol-profesor');
+            document.getElementById('badgeRolActivo').innerHTML = '<i class="bi bi-person-workspace me-1"></i>Profesor (Organizador)';
+            document.getElementById('subtituloDifusion').textContent = 'Publica avisos para tus eventos y edita o elimina únicamente los comunicados creados por ti.';
+        } else {
+            document.body.classList.add('rol-admin');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

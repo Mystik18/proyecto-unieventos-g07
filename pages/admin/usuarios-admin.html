@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios y Profesores — UniEventos G07</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Navbar de Gestión -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-uni-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="bi bi-speedometer2 text-warning me-2"></i>UniEventos G07
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navAdmin">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navAdmin">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../eventos/eventos-lista.html">Eventos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../inscripciones/participantes-admin.html">Participantes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../asistencia/asistencia-registro.html">Asistencia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="difusion-avisos.html">Difusión</a></li>
+                    <li class="nav-item solo-admin"><a class="nav-link active" href="usuarios-admin.html">Usuarios</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span id="badgeRolActivo" class="badge bg-warning text-dark px-3 py-2 fw-semibold">
+                        <i class="bi bi-person-check-fill me-1"></i>Administrador
+                    </span>
+                    <a href="../auth/login.html" onclick="localStorage.removeItem('rolActivoG07')" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i>Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+        <!-- Encabezado y Botón Crear (CREATE) -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+            <div>
+                <h2 class="h4 fw-bold text-uni-primary mb-1">
+                    <i class="bi bi-people-fill me-2"></i>Gestión de Usuarios y Profesores
+                </h2>
+                <p class="text-muted small mb-0">
+                    Solo el Administrador puede dar de alta cuentas institucionales de Profesores organizadores.
+                </p>
+            </div>
+            <button class="btn btn-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#modalCrearProfesor">
+                <i class="bi bi-person-plus-fill me-1"></i>Registrar Nuevo Profesor
+            </button>
+        </div>
+
+        <!-- Filtros rápidos (READ) -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="Buscar por nombre o correo institucional...">
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select">
+                            <option value="">Todos los roles</option>
+                            <option value="profesor">Profesores (Organizadores)</option>
+                            <option value="estudiante">Estudiantes (Asistentes)</option>
+                            <option value="admin">Administradores</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button class="btn btn-outline-primary fw-semibold">
+                            <i class="bi bi-search me-1"></i>Filtrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Usuarios del Sistema -->
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre Completo</th>
+                            <th>Correo Institucional</th>
+                            <th>Rol</th>
+                            <th>Facultad / Carrera</th>
+                            <th>Estado</th>
+                            <th class="text-end">Acciones (CRUD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Profesor 1 -->
+                        <tr>
+                            <td>#002</td>
+                            <td class="fw-semibold">Prof. Carlos Mendoza</td>
+                            <td>cmendoza@universidad.edu.ec</td>
+                            <td><span class="badge bg-primary">Profesor</span></td>
+                            <td>Ingeniería en Software</td>
+                            <td><span class="badge bg-success-subtle text-success">Activo</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditarUsuario" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="confirm('¿Desactivar o eliminar esta cuenta de profesor?')" title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Profesor 2 -->
+                        <tr>
+                            <td>#003</td>
+                            <td class="fw-semibold">Prof. Laura Jiménez</td>
+                            <td>ljimenez@universidad.edu.ec</td>
+                            <td><span class="badge bg-primary">Profesor</span></td>
+                            <td>Artes y Humanidades</td>
+                            <td><span class="badge bg-success-subtle text-success">Activo</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditarUsuario" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="confirm('¿Desactivar o eliminar esta cuenta de profesor?')" title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Estudiante ejemplo -->
+                        <tr>
+                            <td>#015</td>
+                            <td class="fw-semibold">Jorge Godoy Quiñonez</td>
+                            <td>jgodoy@universidad.edu.ec</td>
+                            <td><span class="badge bg-info text-dark">Estudiante</span></td>
+                            <td>Ingeniería en Software</td>
+                            <td><span class="badge bg-success-subtle text-success">Activo</span></td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalEditarUsuario" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="confirm('¿Eliminar esta cuenta de estudiante?')" title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal CREATE: Registrar Nuevo Profesor -->
+    <div class="modal fade" id="modalCrearProfesor" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); alert('Profesor registrado correctamente (Simulación 1er Parcial)');">
+                    <div class="modal-header bg-uni-primary text-white">
+                        <h5 class="modal-title fw-bold"><i class="bi bi-person-plus-fill me-2"></i>Crear Cuenta de Profesor</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombres y Apellidos *</label>
+                            <input type="text" class="form-control" name="nombre" placeholder="Ej. Ing. Roberto Salazar" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Correo Institucional *</label>
+                            <input type="email" class="form-control" name="correo" placeholder="rsalazar@universidad.edu.ec" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Facultad / Departamento *</label>
+                            <input type="text" class="form-control" name="facultad" placeholder="Ej. Ciencias Matemáticas y Físicas" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Contraseña Temporal *</label>
+                            <input type="password" class="form-control" name="password" placeholder="••••••••" required>
+                        </div>
+                        <input type="hidden" name="rol" value="profesor">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary fw-semibold">Guardar Profesor</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal UPDATE: Editar Usuario -->
+    <div class="modal fade" id="modalEditarUsuario" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form onsubmit="event.preventDefault(); alert('Datos actualizados correctamente');">
+                    <div class="modal-header bg-uni-secondary text-white">
+                        <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Editar Usuario</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nombre Completo *</label>
+                            <input type="text" class="form-control" name="nombre" value="Prof. Carlos Mendoza" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Rol Asignado *</label>
+                            <select class="form-select" name="rol">
+                                <option value="profesor" selected>Profesor (Organizador)</option>
+                                <option value="estudiante">Estudiante (Asistente)</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Estado de Cuenta *</label>
+                            <select class="form-select" name="estado">
+                                <option value="activo" selected>Activo</option>
+                                <option value="inactivo">Inactivo / Suspendido</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary fw-semibold">Actualizar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-uni-primary text-white text-center py-3 mt-auto">
+        <div class="container">
+            <small class="opacity-75">&copy; 2026 UniEventos G07 — Grupo G07</small>
+        </div>
+    </footer>
+
+    <script>
+        const rolActual = localStorage.getItem('rolActivoG07') || 'admin';
+        if (rolActual === 'profesor') {
+            // Si un profesor intenta entrar por URL directa, lo devuelve a su dashboard
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

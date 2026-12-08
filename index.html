@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniEventos G07 — Portal Público de Eventos Universitarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Navbar Exclusiva del Visitante (Sin enlaces a módulos internos) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-uni-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <i class="bi bi-calendar-event-fill text-warning me-2 fs-4"></i>
+                <span>UniEventos <span class="badge bg-warning text-dark ms-1">G07</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navVisitante">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navVisitante">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cartelera">Cartelera de Eventos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#comunicados">Comunicados</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-outline-light btn-sm px-3" href="pages/auth/login.html">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-warning btn-sm fw-semibold px-3 text-dark" href="pages/auth/registro-usuario.html">
+                            <i class="bi bi-person-plus-fill me-1"></i>Registrarse
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner Principal -->
+    <header class="hero-uni text-white py-5">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge bg-warning text-dark fw-semibold mb-2 px-3 py-2">
+                        <i class="bi bi-megaphone-fill me-1"></i>Portal Institucional de Actividades
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">Agenda Académica, Cultural y Deportiva Universitaria</h1>
+                    <p class="lead text-light opacity-75 mb-4">
+                        Consulta los próximos congresos, talleres y encuentros estudiantiles. Si eres estudiante de la institución, inicia sesión para reservar tu cupo.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="pages/auth/login.html" class="btn btn-warning btn-lg fw-semibold text-dark px-4">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar al Sistema
+                        </a>
+                        <a href="#cartelera" class="btn btn-outline-light btn-lg px-4">
+                            Explorar Eventos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5 flex-grow-1">
+        <!-- Sección de Comunicados Públicos -->
+        <section id="comunicados" class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 fw-bold text-uni-primary mb-0">
+                    <i class="bi bi-broadcast text-warning me-2"></i>Comunicados Oficiales
+                </h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="alert alert-info border-0 border-start border-4 border-info shadow-sm mb-0">
+                        <div class="d-flex justify-content-between">
+                            <strong class="text-dark">Inscripciones Abiertas — Semana de Ingeniería 2026</strong>
+                            <span class="badge bg-info text-dark">Académico</span>
+                        </div>
+                        <p class="small text-muted mb-0 mt-1">
+                            Recuerda que únicamente los estudiantes matriculados pueden reservar cupo y registrar asistencia en los talleres.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert alert-warning border-0 border-start border-4 border-warning shadow-sm mb-0">
+                        <div class="d-flex justify-content-between">
+                            <strong class="text-dark">Cambio de Auditorio — Simposio de Inteligencia Artificial</strong>
+                            <span class="badge bg-warning text-dark">Aviso</span>
+                        </div>
+                        <p class="small text-muted mb-0 mt-1">
+                            La conferencia magistral del viernes se trasladará al Aula Magna del Bloque B a las 10:00 AM.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cartelera Pública de Eventos Destacados -->
+        <section id="cartelera">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="h4 fw-bold text-uni-primary mb-1">Próximos Eventos Destacados</h2>
+                    <p class="text-muted small mb-0">Inicia sesión como estudiante para inscribirte en cualquiera de estas actividades.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Evento 1 -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm card-hover">
+                        <div class="card-header bg-uni-primary text-white py-3 d-flex justify-content-between align-items-center">
+                            <span class="badge bg-warning text-dark">Académico</span>
+                            <small><i class="bi bi-calendar3 me-1"></i>15 Dic 2026</small>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">Congreso de Desarrollo Web y Cloud</h5>
+                            <p class="card-text text-muted small">
+                                Ponencias sobre arquitecturas modernas, despliegue en la nube y buenas prácticas de ingeniería de software.
+                            </p>
+                            <ul class="list-unstyled small text-secondary mb-0">
+                                <li><i class="bi bi-geo-alt-fill text-danger me-1"></i>Auditorio Principal</li>
+                                <li><i class="bi bi-clock-fill text-primary me-1"></i>09:00 AM - 01:00 PM</li>
+                                <li><i class="bi bi-people-fill text-success me-1"></i>Cupos disponibles: 45 / 120</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-3">
+                            <a href="pages/auth/login.html" class="btn btn-outline-primary w-100 fw-semibold">
+                                <i class="bi bi-lock-fill me-1"></i>Inicia sesión para inscribirte
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evento 2 -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm card-hover">
+                        <div class="card-header bg-uni-secondary text-white py-3 d-flex justify-content-between align-items-center">
+                            <span class="badge bg-light text-dark">Cultural</span>
+                            <small><i class="bi bi-calendar3 me-1"></i>18 Dic 2026</small>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">Festival Universitario de Música y Arte</h5>
+                            <p class="card-text text-muted small">
+                                Presentación de bandas estudiantiles, exposición de fotografía y muestra de teatro contemporáneo.
+                            </p>
+                            <ul class="list-unstyled small text-secondary mb-0">
+                                <li><i class="bi bi-geo-alt-fill text-danger me-1"></i>Explanada Central</li>
+                                <li><i class="bi bi-clock-fill text-primary me-1"></i>04:00 PM - 08:00 PM</li>
+                                <li><i class="bi bi-people-fill text-success me-1"></i>Cupos disponibles: 80 / 200</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-3">
+                            <a href="pages/auth/login.html" class="btn btn-outline-primary w-100 fw-semibold">
+                                <i class="bi bi-lock-fill me-1"></i>Inicia sesión para inscribirte
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evento 3 -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm card-hover">
+                        <div class="card-header bg-uni-primary text-white py-3 d-flex justify-content-between align-items-center">
+                            <span class="badge bg-info text-dark">Deportivo</span>
+                            <small><i class="bi bi-calendar3 me-1"></i>20 Dic 2026</small>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-dark">Copa Interfacultades de Fútbol Sala</h5>
+                            <p class="card-text text-muted small">
+                                Torneo relámpago entre las distintas carreras de la universidad con premiación en el coliseo.
+                            </p>
+                            <ul class="list-unstyled small text-secondary mb-0">
+                                <li><i class="bi bi-geo-alt-fill text-danger me-1"></i>Coliseo Universitario</li>
+                                <li><i class="bi bi-clock-fill text-primary me-1"></i>10:00 AM - 05:00 PM</li>
+                                <li><i class="bi bi-people-fill text-success me-1"></i>Cupos disponibles: 30 / 150</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer bg-white border-top-0 pb-3">
+                            <a href="pages/auth/login.html" class="btn btn-outline-primary w-100 fw-semibold">
+                                <i class="bi bi-lock-fill me-1"></i>Inicia sesión para inscribirte
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-uni-primary text-white text-center py-3 mt-auto">
+        <div class="container">
+            <small class="opacity-75">&copy; 2026 UniEventos G07 — Sistema de Gestión de Eventos Universitarios | Grupo G07</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
